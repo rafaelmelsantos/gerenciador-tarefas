@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Gerenciador de Tarefas</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f9; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #333; }
+        form { display: flex; gap: 10px; margin-bottom: 20px; }
+        input[type="text"] { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 4px; }
+        button { padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; color: white; }
+        .btn-add { background-color: #28a745; }
+        .btn-add:hover { background-color: #218838; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        .concluida { text-decoration: line-through; color: #888; }
+        .btn-del { background-color: #dc3545; padding: 5px 10px; font-size: 12px; text-decoration: none; color: white; border-radius: 3px;}
+        .btn-check { background-color: #007bff; padding: 5px 10px; font-size: 12px; text-decoration: none; color: white; border-radius: 3px;}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Minhas Tarefas</h1>
+
+    <!-- Formulário de Adição -->
+    <form action="#" th:action="@{/salvar}" th:object="${tarefa}" method="post">
+        <input type="text" th:field="*{descricao}" placeholder="Nova tarefa..." required>
+        <button type="submit" class="btn-add">Adicionar</button>
+    </form>
+
+    <!-- Lista de Tarefas -->
+    <table>
+        <thead>
+        <tr>
+            <th>Descrição</th>
+            <th>Status</th>
+            <th>Ações</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="tarefa : ${listaTarefas}">
+            <td th:class="${tarefa.concluida} ? 'concluida' : ''" th:text="${tarefa.descricao}">Descrição da Tarefa</td>
+            <td th:text="${tarefa.concluida} ? 'Concluída' : 'Pendente'">Status</td>
+            <td>
+                <a th:href="@{/alternar/{id}(id=${tarefa.id})}" class="btn-check">✅</a>
+                <a th:href="@{/deletar/{id}(id=${tarefa.id})}" class="btn-del">🗑️</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
